@@ -425,22 +425,23 @@ st.markdown("""
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     }
     
-    /* Input fields */
+    /* Input fields - HIGH CONTRAST */
     .stTextInput>div>div>input,
     .stNumberInput>div>div>input,
     .stSelectbox>div>div>div {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.95) !important;
+        border: 1px solid rgba(0, 0, 0, 0.15) !important;
         border-radius: 8px;
-        color: white;
+        color: #000000 !important;
         transition: all 0.3s ease;
+        font-weight: 500;
     }
     
     .stTextInput>div>div>input:focus,
     .stNumberInput>div>div>input:focus,
     .stSelectbox>div>div>div:focus {
-        border-color: rgba(16, 185, 129, 0.5);
-        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.8) !important;
+        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important;
     }
     
     /* Slider */
@@ -512,6 +513,19 @@ st.markdown("""
         .stTabs [data-baseweb="tab"] {
             padding: 0.6rem 1rem;
             font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 600;
+        }
+        
+        .stTabs [data-baseweb="tab"][aria-selected="true"] {
+            background: rgba(16, 185, 129, 0.3) !important;
+            color: #ffffff !important;
+        }
+        
+        .stTabs [data-baseweb="tab-list"] {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 12px;
         }
         
         .stButton>button {
@@ -611,7 +625,7 @@ st.markdown("""
         font-weight: 500;
     }
 
-    /* Force Dark Sidebar - Mobile Friendly */
+    /* Force Dark Sidebar - Mobile Friendly - ENHANCED */
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 100%) !important;
         border-right: 1px solid rgba(255, 255, 255, 0.1);
@@ -628,14 +642,24 @@ st.markdown("""
     section[data-testid="stSidebar"] .stMarkdown,
     section[data-testid="stSidebar"] p {
         color: #ffffff !important;
+        font-weight: 600 !important;
     }
     
-    /* Ensure input labels in sidebar are white */
+    /* Ensure ALL input labels in sidebar are white and bold */
     section[data-testid="stSidebar"] .stNumberInput label,
     section[data-testid="stSidebar"] .stSelectbox label,
     section[data-testid="stSidebar"] .stSlider label,
-    section[data-testid="stSidebar"] .stRadio label {
-        color: rgba(255, 255, 255, 0.95) !important;
+    section[data-testid="stSidebar"] .stRadio label,
+    section[data-testid="stSidebar"] .stCheckbox label,
+    section[data-testid="stSidebar"] .stFileUploader label {
+        color: #ffffff !important;
+        font-weight: 600 !important;
+    }
+    
+    /* Sidebar buttons */
+    section[data-testid="stSidebar"] button {
+        color: #ffffff !important;
+        font-weight: 600 !important;
     }
 </style>
 """, unsafe_allow_html=True)
