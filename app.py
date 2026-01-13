@@ -610,6 +610,33 @@ st.markdown("""
         color: rgba(255, 255, 255, 0.9);
         font-weight: 500;
     }
+
+    /* Force Dark Sidebar - Mobile Friendly */
+    section[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 100%) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    div[data-testid="stSidebarUserContent"] {
+        background-color: transparent !important;
+    }
+    
+    section[data-testid="stSidebar"] h1, 
+    section[data-testid="stSidebar"] h2, 
+    section[data-testid="stSidebar"] h3, 
+    section[data-testid="stSidebar"] label, 
+    section[data-testid="stSidebar"] .stMarkdown,
+    section[data-testid="stSidebar"] p {
+        color: #ffffff !important;
+    }
+    
+    /* Ensure input labels in sidebar are white */
+    section[data-testid="stSidebar"] .stNumberInput label,
+    section[data-testid="stSidebar"] .stSelectbox label,
+    section[data-testid="stSidebar"] .stSlider label,
+    section[data-testid="stSidebar"] .stRadio label {
+        color: rgba(255, 255, 255, 0.95) !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -716,9 +743,10 @@ def split_train_test(df, split_ratio=0.8):
 
 # Initialize session state
 if 'params' not in st.session_state:
+if 'params' not in st.session_state:
     st.session_state.params = {
-        'k0': 9.66753, 'kv': 68, 'ki': 98, 'kc': 72, 'kpt': 66, 's': 0.0396741,
-        'b0': 0.141867, 'bw': 0, 'br': 0.147397
+        'k0': 9.66753, 'kv': 68.0, 'ki': 98.0, 'kc': 72.0, 'kpt': 66.0, 's': 0.0396741,
+        'b0': 0.141867, 'bw': 0.0, 'br': 0.147397
     }
 
 if 'simulation_run' not in st.session_state:
@@ -850,22 +878,22 @@ with st.sidebar:
         with col_p1:
             if st.button("Best Smooth Fit"):
                 st.session_state.params = {
-                    'k0': 9.66753, 'kv': 68, 'ki': 98, 'kc': 72, 'kpt': 66, 's': 0.0396741,
-                    'b0': 0.141867, 'bw': 0, 'br': 0.147397
+                    'k0': 9.66753, 'kv': 68.0, 'ki': 98.0, 'kc': 72.0, 'kpt': 66.0, 's': 0.0396741,
+                    'b0': 0.141867, 'bw': 0.0, 'br': 0.147397
                 }
                 st.rerun()
         
         with col_p2:
             if st.button("Dispersion-driven"):
                 st.session_state.params = {
-                    'k0': 10, 'kv': 50, 'ki': 80, 'kc': 60, 'kpt': 50, 's': 0.05,
+                    'k0': 10.0, 'kv': 50.0, 'ki': 80.0, 'kc': 60.0, 'kpt': 50.0, 's': 0.05,
                     'b0': 0.3, 'bw': 0.2, 'br': 0.3
                 }
                 st.rerun()
         
         if st.button("Emission-driven"):
             st.session_state.params = {
-                'k0': 15, 'kv': 100, 'ki': 120, 'kc': 90, 'kpt': 80, 's': 0.08,
+                'k0': 15.0, 'kv': 100.0, 'ki': 120.0, 'kc': 90.0, 'kpt': 80.0, 's': 0.08,
                 'b0': 0.1, 'bw': 0.05, 'br': 0.1
             }
             st.rerun()
