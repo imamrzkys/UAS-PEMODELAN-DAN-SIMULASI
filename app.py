@@ -743,7 +743,6 @@ def split_train_test(df, split_ratio=0.8):
 
 # Initialize session state
 if 'params' not in st.session_state:
-if 'params' not in st.session_state:
     st.session_state.params = {
         'k0': 9.66753, 'kv': 68.0, 'ki': 98.0, 'kc': 72.0, 'kpt': 66.0, 's': 0.0396741,
         'b0': 0.141867, 'bw': 0.0, 'br': 0.147397
